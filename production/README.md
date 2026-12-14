@@ -20,6 +20,19 @@ python production/render.py prepare \
 
 The run folder must not exist. It contains a master PCM WAV, exact frame-indexed segments (max 30 seconds, 2 seconds overlap), a manifest and the original portrait. All segments are derived from the SAME narration with overlap audio duplicated only for inference; assembly discards the duplicate frames. No speech generation, stretching, or crossfade during assembly.
 
+### Generate the pilot narration locally
+
+Use the existing ai-twin-voice environment. The reference voice recording is not the narration itself. Save files outside Git.
+
+```bash
+conda activate ai-twin-voice
+python production/narrate.py \
+  --reference ../ai-twin-private/ref_en.wav \
+  --output ../ai-twin-private/pxenrich_pilot.wav
+```
+
+Default text is [pilot.txt](pxenrich/pilot.txt). Use `--script production/pxenrich/narration.txt` with a new output filename for the full script after the pilot is approved. The CLI reuses the existing multilingual model, refuses the historical watermark bypass, and saves a private take record. Listen to every generated line: the code does not verify speech transcription or guarantee voice fidelity.
+
 ## 2. GPU inference (candidate: InfiniteTalk)
 
 Use an authorized NVIDIA CUDA Linux machine (e.g. institutional GPU/NRP only if approved for personal biometric data). This is not a verified Apple Silicon backend. Prefer a high-memory GPU and start at 480p. There is no claim that a particular GPU or free quota will suffice.
