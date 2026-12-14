@@ -1,0 +1,55 @@
+Imagine you're looking for proteomics datasets from ER-positive breast tumors.
+
+Sounds like a simple search, right?
+
+But a dataset mentioning breast cancer might contain patient tumors, cultured cell lines, normal breast tissue, or an entirely different experimental system.
+
+The data exists. Finding the right biological evidence is the challenge.
+
+Meet pxEnrich AIagent.
+
+An open-source research tool designed to make public proteomics data easier to discover, understand and reuse.
+
+So, how does it work?
+
+Think of pxEnrich as having three parts: hands, a brain and a nervous system.
+
+The hands.
+
+Connectors gather metadata from ProteomeCentral, PRIDE and MassIVE, organizing it into a searchable evidence index.
+
+The brain.
+
+A deterministic rule engine interprets biological metadata using defined scientific rules.
+
+A study about HER2 is not necessarily a HER2-positive cohort.
+
+Triple-negative breast cancer is not automatically basal-like.
+
+And a dataset containing multiple subtypes should not be reduced to a single biological label.
+
+Our current benchmark focuses on six characteristics: disease context, organism context, sample type, breast cancer subtype, ER status and HER2 status.
+
+The nervous system.
+
+Ask a question in ordinary language.
+
+pxEnrich searches its evidence index and returns relevant datasets, together with supporting text, source links and the biological scope of its assertions.
+
+An optional language model helps explain the retrieved evidence.
+
+But perhaps the most important feature is knowing when not to answer.
+
+Missing information stays unknown. Conflicting evidence can be flagged. Unsupported classifications are meant to be withheld.
+
+When the evidence stops, the tool stops.
+
+pxEnrich is currently undergoing independent biological validation.
+
+It does not replace SDRF, reanalyze mass spectra or make clinical decisions.
+
+It helps researchers find the right data, examine the evidence and decide what is worth investigating next.
+
+pxEnrich AIagent.
+
+Find the data. Follow the evidence.
